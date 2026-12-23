@@ -3654,7 +3654,7 @@ button { cursor: pointer; }
   document.head.appendChild(g27);
   /* Kalendar 2027: semua tulisan senarai kiri dan kalendar kanan satu saiz */
   var fs27 = document.createElement('style');
-  fs27.textContent = '@media(min-width:641px){html.y27b #cal27l .kca,html.y27b #cal27l .kcm,html.y27b #cal27l .kpg,html.y27b #cal27l .cl27s,html.y27b .cal-grid .ev .ev-n,html.y27b .cal-grid .ev .ev-p,html.y27b .cal-grid .cd .hn,html.y27b .cal-grid .cd .dn{font-size:.95rem!important}html.y27b #cal27l .kca,html.y27b .cal-grid .ev .ev-n,html.y27b .cal-grid .cd .hn{font-weight:600!important;line-height:1.25!important}html.y27b .cal-grid .cd .hn{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;left:2.3rem!important;max-width:calc(100% - 2.6rem)!important;padding:.08rem .35rem!important;overflow-wrap:anywhere;word-break:normal!important}}';
+  fs27.textContent = 'html:not(.y27b) .vt [data-view="lou"]{display:none!important}@media(min-width:641px){html.y27b #cal27l .kca,html.y27b #cal27l .kcm,html.y27b #cal27l .kpg,html.y27b #cal27l .cl27s,html.y27b .cal-grid .ev .ev-n,html.y27b .cal-grid .ev .ev-p,html.y27b .cal-grid .cd .hn,html.y27b .cal-grid .cd .dn{font-size:.95rem!important}html.y27b #cal27l .kca,html.y27b .cal-grid .ev .ev-n,html.y27b .cal-grid .cd .hn{font-weight:600!important;line-height:1.25!important}html.y27b .cal-grid .cd .hn{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;left:2.3rem!important;max-width:calc(100% - 2.6rem)!important;padding:.08rem .35rem!important;overflow-wrap:anywhere;word-break:normal!important}}';
   document.head.appendChild(fs27);
   function holRows() {
     if (window.innerWidth < 641) return;
@@ -3691,7 +3691,7 @@ button { cursor: pointer; }
     SUBUNIT = want ? SUB27 : SUB26;
     if (want && DATA && DATA.programs) DATA.programs.forEach(function (p) { if (p && (p.subunit === 'LJ' || p.subunit === 'Regulatory') && String(p.tarikh || '').slice(0, 4) === '2027') p.subunit = 'RCD'; });
   }
-  render = function () { sub27(); var ytx = document.getElementById('hdrYearTxt'); if (ytx) ytx.textContent = String(state.year); renderBase(); renderPub27(); renderLou(); renderCal(); el.app.classList.toggle('y27', state.year === 2027); document.documentElement.classList.toggle('y27b', state.year === 2027); document.documentElement.classList.toggle('y27c', state.year === 2027 && el.app.classList.contains('is-cal')); merge27(); holRows(); mergeRail(); tot27(); sset('ntd.y', String(state.year)); };
+  render = function () { if (state.year !== 2027 && cal.view === 'lou') { cal.view = 'cal'; sset('ntd.v', 'cal'); } sub27(); var ytx = document.getElementById('hdrYearTxt'); if (ytx) ytx.textContent = String(state.year); renderBase(); renderPub27(); renderLou(); renderCal(); el.app.classList.toggle('y27', state.year === 2027); document.documentElement.classList.toggle('y27b', state.year === 2027); document.documentElement.classList.toggle('y27c', state.year === 2027 && el.app.classList.contains('is-cal')); merge27(); holRows(); mergeRail(); tot27(); sset('ntd.y', String(state.year)); };
 
   var TOTSUB = ['GA', 'TSA', 'NLJ', 'RCD', 'PMI'];
   var TOTMON = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
