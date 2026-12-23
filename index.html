@@ -3775,7 +3775,7 @@ button { cursor: pointer; }
 </script><script id="host-script">/* Hosting layer: loads data from Supabase, handles login, and saves edits back. */
 (function () {
   var URL_ = 'https://nrokcbgdcihpwmgptpyp.supabase.co', KEY = 'sb_publishable_Ekq5Jxt29-W4FQhx3cePaw_Wh0rbCX8';
-  var USER_DOMAIN = '@newsntd.example', SK = 'ntd.session';
+  var USER_DOMAIN = '@newsntd.tnb', SK = 'ntd.session';
   var ses = null, editor = false, base = null, offline = false;
   try { ses = JSON.parse(sessionStorage.getItem(SK) || 'null'); } catch (e) { ses = null; }
   function put(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { } }
